@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EchoSpace — Every account, every identity, one app</title>
+<meta name="description" content="EchoSpace clones apps with per-clone device identity, mock location without Developer Mode, Muse Account Manager, privacy tools and a Super Hub.">
+<style>
+:root{--bg:#07080c;--card:#11131c;--line:#23263a;--text:#f4f5fb;--muted:#a7abc0;--accent:#7c6cff;--accent2:#25d0a5;--gold:#ffbf47}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2b2160 0,transparent 60%),radial-gradient(800px 500px at 0 20%,#063b31 0,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+a{color:#b7adff} .wrap{max-width:1120px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo span{color:var(--accent2)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+.hero{padding:64px 0 44px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--line);background:#121426;padding:6px 14px;border-radius:999px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-2px;margin:22px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:760px;margin:0 auto 30px}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;font-weight:800;text-decoration:none;margin:6px}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#5a4be0);color:white}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:#10121e}
+.phone{max-width:820px;margin:44px auto 0;background:linear-gradient(180deg,#171a2b,#0d0f18);border:1px solid var(--line);border-radius:28px;padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tile{background:#121426;border:1px solid var(--line);border-radius:18px;padding:16px}.tile b{display:block}.tile small{color:var(--muted)}
+section{padding:56px 0}h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1px;margin:0 0 12px}.lead{color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}
+.icon{font-size:28px;margin-bottom:12px}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}
+.price{font-size:42px;font-weight:900;letter-spacing:-1px}.strike{color:var(--muted);text-decoration:line-through;font-size:18px}
+.card.pro{border-color:var(--accent);background:linear-gradient(180deg,#1a1738,#11131c)}
+ul{padding-left:20px;color:var(--muted)}li{margin:7px 0}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0b0d16;color:var(--text);margin:8px 0}
+button{cursor:pointer;border:0}
+.note{border:1px dashed #4a4e6d;border-radius:16px;padding:16px;color:var(--muted);background:#0e1020}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:12px 0}summary{font-weight:800;cursor:pointer}details p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
+@media(max-width:640px){nav a{margin-left:10px}.hero{padding-top:36px}}
+
+/* Animations */
+html{scroll-behavior:smooth}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes echoPulse{0%{box-shadow:0 0 0 0 rgba(37,208,165,.45)}70%{box-shadow:0 0 0 18px rgba(37,208,165,0)}100%{box-shadow:0 0 0 0 rgba(37,208,165,0)}}
+@keyframes shine{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(14px)}to{opacity:1;transform:none}}
+.hero .badge,.hero h1,.hero .sub,.hero .btn{animation:fadeUp .8s ease both}
+.hero h1{animation-delay:.08s}.hero .sub{animation-delay:.18s}.hero .btn{animation-delay:.28s}
+h1 em{background-size:200% auto;animation:shine 4s linear infinite}
+.phone{animation:fadeUp .9s .35s ease both}
+.tile{animation:floaty 5s ease-in-out infinite;transition:transform .25s,border-color .25s}
+.tile:nth-child(2){animation-delay:.6s}.tile:nth-child(3){animation-delay:1.2s}.tile:nth-child(4){animation-delay:1.8s}
+.tile:hover{transform:translateY(-4px) scale(1.02);border-color:var(--accent2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);border-color:#3a3f63;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+#pro{position:relative}
+.pricing .card.pro{animation:echoPulse 2.6s ease-out infinite;border-width:2px;transform:scale(1.02)}
+.pricing .card.pro:hover{transform:scale(1.035) translateY(-5px)}
+.promo{display:inline-block;background:linear-gradient(90deg,var(--gold),#ff8a47);color:#201400;font-weight:900;padding:4px 12px;border-radius:999px;font-size:13px;animation:popIn .6s ease both}
+.price{font-variant-numeric:tabular-nums}
+.btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,108,255,.35)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body><div class="wrap">
+<nav><div class="logo">Echo<span>Space</span></div><div><a href="#features">Features</a><a href="#pro">Pro</a><a href="#download">Download</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="https://github.com/stivelyr">GitHub</a></div></nav>
+
+<header class="hero"><span class="badge">Android · App cloning · Identity · Privacy</span>
+<h1>Every account.<br>Every identity. <em>One app.</em></h1>
+<p class="sub">EchoSpace is more than a clone app. Clone any app with its own device identity, mock location without Developer Mode, manage Muse accounts and groups, and control privacy — all from one Super Hub.</p>
+<a class="btn primary" href="#download">Download Trial v0.2.8</a><a class="btn ghost" href="#pro">Get Pro Lifetime</a><br><a class="btn ghost" href="https://trakteer.id/stivelyr" target="_blank" rel="noopener">☕ Support on Trakteer</a><a class="btn ghost" href="https://ko-fi.com/stively" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+<div class="phone"><div class="tiles">
+<div class="tile"><b>WhatsApp · Clone 1</b><small>Galaxy S24 (SM-S921B)</small></div>
+<div class="tile"><b>WhatsApp · Clone 2</b><small>Pixel 8 (shiba)</small></div>
+<div class="tile"><b>Muse · Account A</b><small>Xiaomi 14 · Jakarta</small></div>
+<div class="tile"><b>Muse · Account B</b><small>OnePlus 12 · Surabaya</small></div>
+</div><p style="color:var(--muted);margin:16px 4px 0">Each clone shows its device right on the launcher — per app, no digging in settings.</p></div>
+</header>
+
+<section id="features" class="reveal"><h2>More than cloning</h2><p class="lead">A super hub for accounts, identities, location and privacy.</p><div class="grid">
+<div class="card"><div class="icon">◐</div><h3>Clone anything</h3><p>Multiple copies of the same app, separate data and logins, split-APK support, Google services per space.</p></div>
+<div class="card"><div class="icon">▣</div><h3>Device identity per clone</h3><p>Model, brand, fingerprint and Android ID generated per clone, stable across launches, visible on the launcher tile. Custom device in Pro.</p></div>
+<div class="card"><div class="icon">◎</div><h3>Mock location, no Developer Mode</h3><p>Per-clone GPS without enabling Developer Options or selecting a mock-location app. Saved places and route simulation in Pro.</p></div>
+<div class="card"><div class="icon">✦</div><h3>Muse Account Manager</h3><p>Account profiles, groups, broadcast composer, templates and reminders for your own Muse clones. Sign-in stays inside each clone — no credentials stored.</p></div>
+<div class="card"><div class="icon">⬢</div><h3>Privacy Centre</h3><p>Stealth mode, hidden spaces, app lock, screenshot blocking, disguised icons and per-clone permissions.</p></div>
+<div class="card"><div class="icon">⬣</div><h3>Super Hub</h3><p>Universal Account Manager, Identity Lab, Location Lab, Notification Centre, storage, backup/restore and automation.</p></div>
+</div></section>
+
+<span id="pricing"></span><section id="pro" class="reveal"><h2>Pro Trial vs Pro Lifetime</h2><p class="lead">Download the 14-day Pro Trial here on GitHub Pages. After 14 days it becomes Free — or get the permanently unlocked Pro APK via Lynk.id. No licence key.</p><div class="pricing">
+<div class="card"><h3>Pro Trial — 14 days, then Free</h3><div class="price">Rp<span class="count" data-to="0">0</span></div><ul><li><b>Full Pro for 14 days</b> from first launch</li><li>Then Free: maximum <b>2 copies</b> of the same app, Pro features locked, clones/data preserved</li><li>Auto device identity per clone</li><li>Google login per space</li><li>Muse Manager + group hub</li><li>Basic clone management</li></ul></div>
+<div class="card pro"><h3>Pro Lifetime</h3><span class="promo">Launch promo — save Rp50.000</span><div class="price">Rp<span class="count" data-to="99000">99.000</span> <span class="strike">Rp149.000</span></div><p style="color:var(--gold);font-weight:800">Lifetime · one payment · no expiry</p><ul><li><b>Unlimited clones</b>, accounts and groups</li><li>Custom device identity + Identity Lab</li><li>Mock location per clone — no Developer Mode</li><li>Stealth mode + app lock</li><li>Clone backup / restore</li><li>Super Hub advanced tools</li></ul>
+<a class="btn primary" href="#checkout">Get Pro on Lynk.id</a></div></div></section>
+
+<section id="checkout" class="reveal"><h2>Get Pro Lifetime</h2><p class="lead">The Pro APK (permanently unlocked, no licence key) is sold via Lynk.id / other pages — it is not hosted on GitHub. Install it over the Trial APK and your clones and data are kept.</p>
+<div class="grid"><div class="card"><h3>Pro APK via Lynk.id</h3><p>Pay on Lynk.id and download the permanently unlocked Pro APK.</p><br><a class="btn primary" href="#" onclick="alert('Lynk.id store link coming soon.');return false;">Get Pro on Lynk.id — coming soon</a></div>
+<div class="card"><h3>Trial APK here</h3><p>Full Pro for 14 days, then Free (max 2 copies). No licence key, no account.</p></div></div>
+<div class="note" style="margin-top:18px"><b>How it works:</b> Trial APK from GitHub Pages = full Pro for 14 days, then Free. Pro APK from Lynk.id = permanently unlocked. Install Pro over Trial, clones/data kept. No licence key.</div></section>
+
+<section id="download" class="reveal"><h2>Download &amp; install</h2><div class="grid">
+<div class="card"><h3>Latest APK</h3><p>EchoSpace Trial v0.2.8 — full Pro for 14 days, then Free (max 2 copies). 9.5 MB · SHA-256 904b6309…1d3. Sideload install; Play Protect may warn — expected for cloner engines.</p><br><button class="btn primary" id="dlBtn" onclick="downloadApk()">Download EchoSpaceTrial-v0-2-8.apk</button><p id="dlStatus" style="margin-top:10px"></p></div>
+<div class="card"><h3>Install guide</h3><ul><li>Download APK, allow install from your browser/files app</li><li>Open EchoSpace, grant permissions asked</li><li>+ Add app → pick app → clone appears with its device line</li><li>Long-press clone → Device identity to verify</li><li>Install Google services in a space for Google login</li></ul></div>
+<div class="card"><h3>Changelog</h3><ul><li><b>v0.2.8</b> Space Manager, install clone from APK/split/bundle, crash-log share, stability fixes</li><li><b>v0.2.7</b> Space Manager + APK install</li><li><b>v0.1.4</b> Pro APK (Lynk.id) + Trial APK (GitHub Pages, 14 days then Free), no licence key</li><li><b>v0.1.3</b> EchoSpace rename, Super Hub, biometric/keystore proxy fixes</li><li><b>v0.1.2</b> Muse Account Manager, group hub, keystore self-test</li><li><b>v0.1.1</b> Free 2-copy limit, Pro gate</li><li><b>v0.1.0</b> First virtual-space cloner, device identity, Google login</li></ul></div>
+</div></section>
+
+<section id="support" class="reveal"><h2>Support development</h2><p class="lead">EchoSpace is built by one developer. Donations help cover devices, testing and development time — thank you.</p><div class="grid">
+<div class="card"><h3>Trakteer 🇮🇩</h3><p>QRIS, e-wallet and Indonesian bank transfer.</p><br><a class="btn primary" href="https://trakteer.id/stivelyr" target="_blank" rel="noopener">Donate on Trakteer</a></div>
+<div class="card"><h3>Ko-fi 🌍</h3><p>International support via PayPal / card.</p><br><a class="btn primary" href="https://ko-fi.com/stively" target="_blank" rel="noopener">Donate on Ko-fi</a></div>
+</div></section>
+
+<section id="faq" class="reveal"><h2>Honest FAQ</h2>
+<details><summary>Is EchoSpace virtual Android?</summary><p>No. It is app virtualisation at native speed — same Android, same hardware, isolated app spaces. No emulator, no second OS.</p></details>
+<details><summary>Will banking apps work?</summary><p>Banking/payment apps may refuse or restrict accounts due to Play Integrity and hardware attestation. They are out of scope — do not use clones for banking or primary email.</p></details>
+<details><summary>Does Google login always work?</summary><p>Google services can be installed per space with a different account each, but sign-in success is per app: signature or Play Integrity validation can still block some apps. Play Store itself does not run inside a clone.</p></details>
+<details><summary>What about apps with hardware/auth-bound sign-in?</summary><p>Some apps bind sign-in to fingerprint/device-credential keystore or hardware attestation, and may not work in clones. EchoSpace proxies biometric/keyguard flows and includes a keystore self-test to diagnose this. Workaround: disable biometric sign-in in the original app before cloning.</p></details>
+<details><summary>Can other people's Muse agents join my group?</summary><p>No. Groups connect your own Muse clones inside EchoSpace. Other people's agents interact through external channels such as WhatsApp side chats. The hub never stores Muse passwords/tokens and never fakes agent replies.</p></details>
+<details><summary>What happens if I uninstall EchoSpace?</summary><p>All clones and their data are deleted. Back up clones first (Pro). The Pro APK can be reinstalled from your Lynk.id purchase.</p></details>
+</section>
+
+<footer>EchoSpace by <a href="https://github.com/stivelyr">stivelyr</a> · <a href="https://trakteer.id/stivelyr">Trakteer</a> · <a href="https://ko-fi.com/stively">Ko-fi</a> · Open Source · Built on an Apache-2.0 virtualisation engine — see NOTICE in the repository. No trackers on this page.</footer>
+</div>
+<script>
+// No secret or key-generation logic in this page — by design.
+
+
+// Scroll reveal + price counters (respect reduced motion)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('id-ID');
+function count(el){const to=+el.dataset.to;if(reduced||to===0){el.textContent=fmt(to);return;}
+ const t0=performance.now(),d=1100;function step(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);
+ el.textContent=fmt(Math.round(to*e));if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ e.target.querySelectorAll('.count').forEach(count);io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+async function downloadApk(){const btn=document.getElementById('dlBtn'),st=document.getElementById('dlStatus');
+ btn.disabled=true;st.textContent='Preparing download…';
+ try{let t='';for(let p=0;p<9;p++){const r=await fetch('downloads/EchoSpaceTrial-v0-2-8.apk.b64.part0'+p);if(!r.ok)throw new Error(r.status);t+=(await r.text()).replace(/\s/g,'');st.textContent='Preparing download… '+(p+1)+'/9';}
+  const bin=atob(t);const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EchoSpaceTrial-v0-2-8.apk';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);st.textContent='Download started. SHA-256: 904b630922a5ad779609283f5bb61f3b043733078405ea2101c2a5a26351c1d3';
+ }catch(e){st.textContent='Download failed — please retry.';}btn.disabled=false;}
+if(location.hash==='#pro'||location.hash==='#pricing'){document.getElementById('pro')?.scrollIntoView();}
+</script></body></html>
